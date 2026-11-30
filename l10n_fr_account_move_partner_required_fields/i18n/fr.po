@@ -18,9 +18,9 @@ msgstr ""
 #. module: l10n_fr_account_move_partner_required_fields
 #: model_terms:ir.ui.view,arch_db:l10n_fr_account_move_partner_required_fields.view_l10n_fr_account_move_res_partner_form
 msgid ""
-"Address (street, zip, city) will be required when invoicing this company."
+"Address (Zip Code, city) will be required when invoicing this company."
 msgstr ""
-"L'adresse complète (rue, code postal, ville) sera requis pour facturer cette société."
+"Les champs d'adresse (code postal, ville) seront requis pour facturer cette société."
 
 #. module: l10n_fr_account_move_partner_required_fields
 #. odoo-python
@@ -83,7 +83,7 @@ msgstr "Le numéro SIREN sera requis pour facturer cette société."
 #. odoo-python
 #: code:addons/l10n_fr_account_move_partner_required_fields/models/account_move.py:0
 #, python-format
-msgid "address informations (street, ZIP code, city)"
+msgid "address informations (ZIP code, city)"
 msgstr "coordonnées (rue, code postal, ville)"
 
 #. module: l10n_fr_account_move_partner_required_fields

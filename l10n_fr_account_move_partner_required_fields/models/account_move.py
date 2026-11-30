@@ -9,7 +9,7 @@ from odoo.exceptions import UserError
 class AccountMove(models.Model):
     _inherit = "account.move"
 
-    _PARTNER_REQUIRED_ADDRESS = ["street", "zip", "city"]
+    _PARTNER_REQUIRED_ADDRESS = ["zip", "city"]
 
     partner_has_siren = fields.Boolean(compute="_compute_partner_has_required_fields")
     partner_has_address = fields.Boolean(compute="_compute_partner_has_required_fields")
@@ -17,7 +17,6 @@ class AccountMove(models.Model):
 
     @api.depends(
         "commercial_partner_id",
-        "commercial_partner_id.street",
         "commercial_partner_id.zip",
         "commercial_partner_id.city",
         "commercial_partner_id.siren",
@@ -50,7 +49,7 @@ class AccountMove(models.Model):
             if not move.partner_has_siren:
                 missing_parts.append(_("the SIREN"))
             if not move.partner_has_address:
-                missing_parts.append(_("address informations (street, ZIP code, city)"))
+                missing_parts.append(_("address informations (ZIP code, city)"))
 
             if missing_parts:
                 raise UserError(

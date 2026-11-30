@@ -48,7 +48,6 @@ class TestAccountMovePartnerFields(AccountTestInvoicingCommon):
         # Simulate no data
         self.move_1.commercial_partner_id.write(
             {
-                "street": False,
                 "zip": False,
                 "city": False,
                 "siren": False,
@@ -70,7 +69,6 @@ class TestAccountMovePartnerFields(AccountTestInvoicingCommon):
         # Fill all needed informations
         self.move_1.commercial_partner_id.write(
             {
-                "street": "25 PASSAGE DUBAIL",
                 "zip": "75010",
                 "city": "PARIS",
                 "siren": "828130799",
