@@ -7,7 +7,7 @@
     "name": "Stock Inventory",
     "summary": "Port and improve missing stock inventory features for"
     " previous odoo versions. (12.0, etc.)",
-    "version": "16.0.2.0.0",
+    "version": "16.0.2.1.0",
     "category": "Usability",
     "license": "AGPL-3",
     "author": "GRAP",
