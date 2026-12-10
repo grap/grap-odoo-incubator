@@ -42,8 +42,8 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
                 <div
                     class="alert alert-warning"
                     role="alert"
-                    attrs="{'invisible': ['|', ('is_company', '=', False),'&amp;', '&amp;', '&amp;', ('is_company', '=', True), ('street', '!=', False), ('zip', '!=', False), ('city', '!=', False)]}"
-                >Address (street, zip, city) will be required when invoicing this company.</div>
+                    attrs="{'invisible': ['|', ('is_company', '=', False),'&amp;', '&amp;', ('is_company', '=', True), ('zip', '!=', False), ('city', '!=', False)]}"
+                >Address (Zip Code, city) will be required when invoicing this company.</div>
             </div>
 
         </field>
