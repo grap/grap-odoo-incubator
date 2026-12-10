@@ -28,7 +28,7 @@ addon | version | maintainers | summary
 [create_recursive_pos_category](create_recursive_pos_category/) | 16.0.1.0.2 |  | Extra GRAP Tools to import product data for Point of sale module
 [create_recursive_product_category](create_recursive_product_category/) | 16.0.1.0.3 |  | Create recursively parents item for the Product Categories model.
 [hr_expense_vat_incl_improved](hr_expense_vat_incl_improved/) | 16.0.1.1.3 |  | Improve HR Expense management, regarding VAT.
-[l10n_fr_account_move_partner_required_fields](l10n_fr_account_move_partner_required_fields/) | 16.0.1.1.3 |  | L10N FR Account Move Partner Required Fields
+[l10n_fr_account_move_partner_required_fields](l10n_fr_account_move_partner_required_fields/) | 16.0.1.2.0 |  | L10N FR Account Move Partner Required Fields
 [mobile_kiosk_abstract](mobile_kiosk_abstract/) | 16.0.1.1.1 | <a href='https://github.com/legalsylvain'><img src='https://github.com/legalsylvain.png' width='32' height='32' style='border-radius:50%;' alt='legalsylvain'/></a> | Abstract Module that provides a framework to develop 'kiosk application' for mobile usage like in 'hr_attendance' Odoo module
 [mobile_kiosk_inventory](mobile_kiosk_inventory/) | 16.0.1.0.2 | <a href='https://github.com/legalsylvain'><img src='https://github.com/legalsylvain.png' width='32' height='32' style='border-radius:50%;' alt='legalsylvain'/></a> | Mobile interface to make inventories
 [mobile_kiosk_purchase](mobile_kiosk_purchase/) | 16.0.1.1.0 | <a href='https://github.com/legalsylvain'><img src='https://github.com/legalsylvain.png' width='32' height='32' style='border-radius:50%;' alt='legalsylvain'/></a> | Mobile interface to make purchases
