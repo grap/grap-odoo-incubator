@@ -128,6 +128,7 @@
                                     decoration-warning="product_qty &lt; theoretical_qty"
                                     decoration-info="product_qty &gt; theoretical_qty"
                                     decoration-danger="product_qty &lt; 0"
+                                    limit="10000"
                                 >
                                     <field name="product_tracking" invisible="1"/>
                                     <field name="product_active" invisible="1"/>
@@ -198,7 +199,7 @@
                         </page>
                         <page string="Stock Moves" attrs="{'invisible': [('state', '!=', 'done')]}">
                             <field name="move_ids">
-                                <tree decoration-muted="scrapped == True">
+                                <tree decoration-muted="scrapped == True" limit="10000">
                                     <field name="product_id"/>
                                     <field name="picking_id" invisible="1" />
                                     <field name="create_date" invisible="1" />
@@ -214,7 +215,7 @@
                         </page>
                         <page string="Source Inventories" attrs="{'invisible': [('source_inventory_qty', '=', 0)]}">
                             <field name="source_inventory_ids">
-                                <tree>
+                                <tree limit="10000">
                                     <field name="date"/>
                                     <field name="name"/>
                                     <field name="filter" optional="show"/>

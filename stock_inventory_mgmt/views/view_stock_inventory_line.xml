@@ -5,24 +5,13 @@
     <record id="stock_inventory_line_tree" model="ir.ui.view">
         <field name="model">stock.inventory.line</field>
         <field name="arch" type="xml">
-            <tree >
-                <field name="product_id"/>
-                <field name="product_qty"/>
-                <field name="product_uom_id" groups="uom.group_uom"/>
-                <field name="location_id" groups="stock.group_stock_multi_locations"/>
-            </tree>
-        </field>
-    </record>
-
-    <record id="stock_inventory_line_tree2" model="ir.ui.view">
-        <field name="model">stock.inventory.line</field>
-        <field name="arch" type="xml">
             <tree editable="top"
                 decoration-it="product_active == False"
                 decoration-bf="product_qty != theoretical_qty"
                 decoration-danger="product_qty &lt; 0"
                 decoration-warning="product_qty &lt; theoretical_qty"
                 decoration-info="product_qty &gt; theoretical_qty"
+                limit="10000"
             >
                 <field name="product_tracking" invisible="1"/>
                 <field name="product_active" invisible="1"/>
@@ -68,7 +57,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">stock.inventory.line</field>
         <field name="view_mode">tree</field>
-        <field name="view_id" ref="stock_inventory_line_tree2"/>
+        <field name="view_id" ref="stock_inventory_line_tree"/>
         <field name="domain">[('inventory_id', '=', active_id)]</field>
     </record>
 
