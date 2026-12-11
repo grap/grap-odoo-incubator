@@ -9,6 +9,16 @@
                         <div class="mb8 mt8">Select Supplier</div>
                     </button>
                 </div>
+                <div class="mb0">
+                    <hr />
+                    <h2><i>or</i></h2>
+                    <hr />
+                </div>
+                <div class="mb0">
+                    <button class="button_skip_partner btn btn-primary">
+                        <div class="mb8 mt8">Buy for any supplier</div>
+                    </button>
+                </div>
             </div>
         </t>
     </t>
