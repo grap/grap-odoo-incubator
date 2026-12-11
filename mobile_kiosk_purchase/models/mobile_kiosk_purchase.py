@@ -16,7 +16,7 @@ class MobileKioskPurchase(models.TransientModel):
     # Public API
     # ################################
     @api.model
-    def scan_barcode(self, barcode, partner_id):
+    def scan_barcode_with_supplier(self, barcode, partner_id):
         result = self._result_prepare()
 
         # Search for product
@@ -36,13 +36,13 @@ class MobileKioskPurchase(models.TransientModel):
                 ),
             )
 
-        result["action"] = self._hook_after_product_product_selection(
+        result["action"] = self._hook_after_product_product_selection_with_supplier(
             product, partner_id
         )
         return result
 
     @api.model
-    def add_quantity(self, partner_id, product_id, product_qty):
+    def add_quantity_with_supplier(self, product_id, product_qty, partner_id):
         result = self._result_prepare()
 
         # Search for partner
@@ -193,13 +193,13 @@ class MobileKioskPurchase(models.TransientModel):
         return {
             "type": "ir.actions.client",
             "name": _("Purchase"),
-            "tag": "mobile_kiosk_purchase_action_set_product",
+            "tag": "mobile_kiosk_purchase_action_set_product_with_supplier",
             "target": "fullscreen",
             "context": context,
         }
 
     @api.model
-    def _hook_after_product_product_selection(self, product, partner_id):
+    def _hook_after_product_product_selection_with_supplier(self, product, partner_id):
         partner = self.env["res.partner"].browse(partner_id)
 
         context = {}
@@ -210,7 +210,7 @@ class MobileKioskPurchase(models.TransientModel):
         return {
             "type": "ir.actions.client",
             "name": _("Purchase"),
-            "tag": "mobile_kiosk_purchase_action_set_quantity",
+            "tag": "mobile_kiosk_purchase_action_set_quantity_with_supplier",
             "target": "fullscreen",
             "context": context,
         }

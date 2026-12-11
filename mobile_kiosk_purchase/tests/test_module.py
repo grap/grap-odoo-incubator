@@ -15,7 +15,7 @@ class TestModule(TestAbstract):
         cls.MobileKioskPurchase = cls.env["mobile.kiosk.purchase"]
         cls.PurchaseOrder = cls.env["purchase.order"]
 
-    def test_full_workflow_mobile_kiosk_purchase(self):
+    def test_full_workflow_mobile_kiosk_purchase_with_supplier(self):
         # [API::mk_purchase_res_partner_select] Select an existing Partner
         result = self.supplier.mk_purchase_res_partner_select()
         purchase_context = self._get_context_from_action(result)
@@ -25,10 +25,11 @@ class TestModule(TestAbstract):
             "Select a supplier should return the existing one.",
         )
 
-        # [API::mk_purchase_product_product_select] Select an existing Product
+        # [API::mk_purchase_product_product_select_with_supplier]
+        # Select an existing Product
         result = self.random_product.with_context(
             **purchase_context
-        ).mk_purchase_product_product_select()
+        ).mk_purchase_product_product_select_with_supplier()
         self.assertEqual(
             self._get_context_value_from_action(result, "mk_purchase_supplier_name"),
             self.supplier.name,
@@ -40,16 +41,16 @@ class TestModule(TestAbstract):
             "Select an Product should return the existing one.",
         )
 
-        # [API::scan_barcode] incorrect barcode
-        result = self.MobileKioskPurchase.with_context(**purchase_context).scan_barcode(
-            "BAD BARCODE", self.supplier.id
-        )
+        # [API::scan_barcode_with_supplier] incorrect barcode
+        result = self.MobileKioskPurchase.with_context(
+            **purchase_context
+        ).scan_barcode_with_supplier("BAD BARCODE", self.supplier.id)
         self._assert_notification(result, "danger")
 
-        # [API::scan_barcode] Correct barcode
-        result = self.MobileKioskPurchase.with_context(**purchase_context).scan_barcode(
-            self.product_1.barcode, self.supplier.id
-        )
+        # [API::scan_barcode_with_supplier] Correct barcode
+        result = self.MobileKioskPurchase.with_context(
+            **purchase_context
+        ).scan_barcode_with_supplier(self.product_1.barcode, self.supplier.id)
         purchase_context = self._get_context(result)
         self.assertEqual(
             self._get_context_value(result, "mk_purchase_product_name"),
@@ -57,13 +58,13 @@ class TestModule(TestAbstract):
             "Scan a product should return its name.",
         )
 
-        # [API::add_quantity]
+        # [API::add_quantity_with_supplier]
         self.assertEqual(
             len(self.PurchaseOrder.search([("partner_id", "=", self.supplier.id)])), 0
         )
-        self.MobileKioskPurchase.with_context(**purchase_context).add_quantity(
-            self.supplier.id, self.product_1.id, 50.0
-        )
+        self.MobileKioskPurchase.with_context(
+            **purchase_context
+        ).add_quantity_with_supplier(self.product_1.id, 50.0, self.supplier.id)
         purchase = self.PurchaseOrder.search([("partner_id", "=", self.supplier.id)])
         self.assertEqual(
             len(purchase),
@@ -83,10 +84,10 @@ class TestModule(TestAbstract):
             " with the according quantity.",
         )
 
-        # [API::add_quantity] Duplicate product with quantity to round
-        self.MobileKioskPurchase.with_context(**purchase_context).add_quantity(
-            self.supplier.id, self.product_1.id, 61.0
-        )
+        # [API::add_quantity_with_supplier] Duplicate product with quantity to round
+        self.MobileKioskPurchase.with_context(
+            **purchase_context
+        ).add_quantity_with_supplier(self.product_1.id, 61.0, self.supplier.id)
 
         self.assertEqual(
             len(purchase.order_line),
@@ -100,10 +101,10 @@ class TestModule(TestAbstract):
             " according the multiplier setting.",
         )
 
-        # [API::add_quantity] New product with insufficiant quantity
-        self.MobileKioskPurchase.with_context(**purchase_context).add_quantity(
-            self.supplier.id, self.product_2.id, 4.0
-        )
+        # [API::add_quantity_with_supplier] New product with insufficiant quantity
+        self.MobileKioskPurchase.with_context(
+            **purchase_context
+        ).add_quantity_with_supplier(self.product_2.id, 4.0, self.supplier.id)
 
         self.assertEqual(
             len(purchase.order_line),

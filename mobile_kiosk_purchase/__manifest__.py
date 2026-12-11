@@ -24,7 +24,7 @@
         "security/ir.model.access.csv",
         "data/mobile_kiosk_application.xml",
         "views/view_res_partner.xml",
-        "views/view_product_product.xml",
+        "views/view_product_product_with_supplier.xml",
     ],
     "assets": {
         "web.assets_backend": [

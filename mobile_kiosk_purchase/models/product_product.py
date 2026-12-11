@@ -9,8 +9,10 @@ from odoo import models
 class ProductProduct(models.Model):
     _inherit = "product.product"
 
-    def mk_purchase_product_product_select(self):
+    def mk_purchase_product_product_select_with_supplier(self):
         self.ensure_one()
-        return self.env["mobile.kiosk.purchase"]._hook_after_product_product_selection(
+        return self.env[
+            "mobile.kiosk.purchase"
+        ]._hook_after_product_product_selection_with_supplier(
             self, self.env.context.get("mk_purchase_supplier_id")
         )
