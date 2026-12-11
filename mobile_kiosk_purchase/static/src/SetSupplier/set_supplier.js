@@ -19,6 +19,14 @@ odoo.define("mobile_kiosk_purchase.set_supplier", function (require) {
             "click .button_list_partners": function () {
                 this._mk_do_action("mobile_kiosk_purchase.action_res_partner_kanban");
             },
+            "click .button_skip_partner": function () {
+                this.do_action({
+                    type: 'ir.actions.client',
+                    name: "FROMAGE",
+                    tag: "mobile_kiosk_purchase_action_set_product_without_supplier",
+                    target: "fullscreen",
+                });
+            },
         },
 
     });

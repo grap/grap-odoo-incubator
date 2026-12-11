@@ -13,10 +13,7 @@ odoo.define("mobile_kiosk_purchase.set_product_without_supplier", function (requ
 
         _mk_has_barcode_scanner: true,
 
-        _mk_required_fields: [
-            "mk_purchase_supplier_id",
-            "mk_purchase_supplier_name",
-        ],
+        _mk_required_fields: [],
 
         events: {
             "click .button_list_products": function () {

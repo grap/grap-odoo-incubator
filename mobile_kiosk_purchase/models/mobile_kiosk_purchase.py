@@ -16,7 +16,7 @@ class MobileKioskPurchase(models.TransientModel):
     # Public API
     # ################################
     @api.model
-    def scan_barcode_with_supplier(self, barcode, partner_id):
+    def _scan_barcode(self, barcode):
         result = self._result_prepare()
 
         # Search for product
@@ -34,15 +34,45 @@ class MobileKioskPurchase(models.TransientModel):
                     "No product has been found for barcode '%(barcode)s'.",
                     barcode=barcode,
                 ),
-            )
+            ), False
+        return result, product
 
-        result["action"] = self._hook_after_product_product_selection_with_supplier(
-            product, partner_id
+    @api.model
+    def scan_barcode_with_supplier(self, barcode, partner_id):
+        result, product = self._scan_barcode(barcode)
+        if not product:
+            return result
+        result["action"] = self._hook_after_product_product_selection(
+            product, partner_id, with_partner=True
         )
         return result
 
     @api.model
-    def add_quantity_with_supplier(self, product_id, product_qty, partner_id):
+    def scan_barcode_without_supplier(self, barcode):
+        result, product = self._scan_barcode(barcode)
+        if not product:
+            return result
+
+        if product.seller_ids:
+            partner = product.seller_ids[0].partner_id
+        else:
+            return self._result_add_notification(
+                result,
+                level="danger",
+                title=_("Product has no seller"),
+                message=_(
+                    "No seller has been found four the product '%(product_name)s'.",
+                    product_name=product.name,
+                ),
+            )
+
+        result["action"] = self._hook_after_product_product_selection(
+            product, partner.id, with_partner=False
+        )
+        return result
+
+    @api.model
+    def _add_quantity(self, product_id, product_qty, partner_id):
         result = self._result_prepare()
 
         # Search for partner
@@ -58,7 +88,7 @@ class MobileKioskPurchase(models.TransientModel):
                     "No active supplier has been found for ID #%(partner_id)s.",
                     partner_id=partner_id,
                 ),
-            )
+            ), False
 
         # Search for product
         product = self.env["product.product"].browse(product_id)
@@ -73,14 +103,14 @@ class MobileKioskPurchase(models.TransientModel):
                     "No active product has been found for ID #%(product_id)s.",
                     product_id=product_id,
                 ),
-            )
+            ), False
 
         if product_qty is None:
             return self._result_add_notification(
                 result,
                 level="danger",
                 title=_("Missing Quantity"),
-            )
+            ), False
 
         if not (isinstance(product_qty, int) or isinstance(product_qty, float)):
             return self._result_add_notification(
@@ -91,7 +121,7 @@ class MobileKioskPurchase(models.TransientModel):
                     "'%(product_qty)s' is not a correct value for a quantity.",
                     product_qty=product_qty,
                 ),
-            )
+            ), False
 
         order = self._get_purchase_order(partner_id, force_create=True)
 
@@ -149,7 +179,7 @@ class MobileKioskPurchase(models.TransientModel):
                 )
                 product_qty = rounded_qty
 
-        self.env["purchase.order.line"].create(
+        order_line = self.env["purchase.order.line"].create(
             {
                 "order_id": order.id,
                 "product_id": product.id,
@@ -157,7 +187,40 @@ class MobileKioskPurchase(models.TransientModel):
             }
         )
 
-        result["action"] = self._hook_after_res_partner_selection(order.partner_id)
+        order_line = self._result_add_notification(
+            result,
+            title=order_line.order_id.name,
+            message=_(
+                "%(line_qty)s lines -"
+                " %(amount_untaxed)s € Vat Excl -"
+                " %(amount_total)s € Vat Incl",
+                line_qty=len(order.order_line),
+                amount_untaxed=order.currency_id.format(order.amount_untaxed),
+                amount_total=order.currency_id.format(order.amount_total),
+            ),
+        )
+        return result, order_line
+
+    @api.model
+    def add_quantity_with_supplier(self, product_id, product_qty, partner_id):
+        result, _order_line = self._add_quantity(product_id, product_qty, partner_id)
+        if not _order_line:
+            return result
+        partner = self.env["res.partner"].browse(partner_id)
+        result["action"] = self._hook_after_res_partner_selection(
+            partner, with_partner=True
+        )
+        return result
+
+    @api.model
+    def add_quantity_without_supplier(self, product_id, product_qty, partner_id):
+        result, _order_line = self._add_quantity(product_id, product_qty, partner_id)
+        if not _order_line:
+            return result
+        partner = self.env["res.partner"].browse(partner_id)
+        result["action"] = self._hook_after_res_partner_selection(
+            partner, with_partner=False
+        )
         return result
 
     # ################################
@@ -179,38 +242,39 @@ class MobileKioskPurchase(models.TransientModel):
             return False
 
         return self.env["purchase.order"].create(
-            {
-                "partner_id": partner_id,
-                "origin": _("Mobile Application"),
-            }
+            {"partner_id": partner_id, "origin": _("Mobile Application")}
         )
 
     @api.model
-    def _hook_after_res_partner_selection(self, partner):
+    def _hook_after_res_partner_selection(self, partner, with_partner=True):
         context = {}
         self._prepare_supplier_context(context, partner)
 
         return {
             "type": "ir.actions.client",
             "name": _("Purchase"),
-            "tag": "mobile_kiosk_purchase_action_set_product_with_supplier",
+            "tag": with_partner
+            and "mobile_kiosk_purchase_action_set_product_with_supplier"
+            or "mobile_kiosk_purchase_action_set_product_without_supplier",
             "target": "fullscreen",
             "context": context,
         }
 
     @api.model
-    def _hook_after_product_product_selection_with_supplier(self, product, partner_id):
-        partner = self.env["res.partner"].browse(partner_id)
-
+    def _hook_after_product_product_selection(
+        self, product, partner_id, with_partner=True
+    ):
         context = {}
-        if partner:
-            self._prepare_supplier_context(context, partner)
-            self._prepare_product_context(context, partner, product)
+        partner = self.env["res.partner"].browse(partner_id)
+        self._prepare_supplier_context(context, partner)
+        self._prepare_product_context(context, partner, product)
 
         return {
             "type": "ir.actions.client",
             "name": _("Purchase"),
-            "tag": "mobile_kiosk_purchase_action_set_quantity_with_supplier",
+            "tag": with_partner
+            and "mobile_kiosk_purchase_action_set_quantity_with_supplier"
+            or "mobile_kiosk_purchase_action_set_quantity_without_supplier",
             "target": "fullscreen",
             "context": context,
         }
@@ -231,8 +295,8 @@ class MobileKioskPurchase(models.TransientModel):
                 " %(amount_untaxed)s € Vat Excl -"
                 " %(amount_total)s € Vat Incl",
                 line_qty=len(order.order_line),
-                amount_untaxed=order.amount_untaxed,
-                amount_total=order.amount_total,
+                amount_untaxed=order.currency_id.format(order.amount_untaxed),
+                amount_total=order.currency_id.format(order.amount_total),
             )
             current_context.update(
                 {

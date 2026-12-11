@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 
-from odoo import models
+from odoo import _, models
 
 
 class ProductProduct(models.Model):
@@ -11,8 +11,24 @@ class ProductProduct(models.Model):
 
     def mk_purchase_product_product_select_with_supplier(self):
         self.ensure_one()
-        return self.env[
-            "mobile.kiosk.purchase"
-        ]._hook_after_product_product_selection_with_supplier(
-            self, self.env.context.get("mk_purchase_supplier_id")
+        return self.env["mobile.kiosk.purchase"]._hook_after_product_product_selection(
+            self, self.env.context.get("mk_purchase_supplier_id"), with_partner=True
         )
+
+    def mk_purchase_product_product_select_without_supplier(self):
+        self.ensure_one()
+        if self.seller_ids:
+            partner = self.seller_ids[0].partner_id
+            return self.env[
+                "mobile.kiosk.purchase"
+            ]._hook_after_product_product_selection(
+                self, partner.id, with_partner=False
+            )
+        else:
+            self.env.user.notify_danger(
+                title=_("Product has no seller"),
+                message=_(
+                    "No seller has been found four the product '%(product_name)s'.",
+                    product_name=self.name,
+                ),
+            )
