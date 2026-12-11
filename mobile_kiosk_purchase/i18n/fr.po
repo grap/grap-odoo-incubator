@@ -18,6 +18,7 @@ msgstr ""
 #. module: mobile_kiosk_purchase
 #. odoo-python
 #: code:addons/mobile_kiosk_purchase/models/mobile_kiosk_purchase.py:0
+#: code:addons/mobile_kiosk_purchase/models/mobile_kiosk_purchase.py:0
 #, python-format
 msgid ""
 "%(line_qty)s lines - %(amount_untaxed)s € Vat Excl - %(amount_total)s € Vat "
@@ -26,8 +27,16 @@ msgstr ""
 "%(line_qty)s lignes - %(amount_untaxed)s € HT - %(amount_total)s € TTC"
 
 #. module: mobile_kiosk_purchase
+#. odoo-python
+#: code:addons/mobile_kiosk_purchase/models/mobile_kiosk_purchase.py:0
+#, python-format
+msgid "'%(product_qty)s' is not a correct value for a quantity."
+msgstr "'%(product_qty)s' n'est pas une valeur correcte pour une quantité."
+
+#. module: mobile_kiosk_purchase
 #. odoo-javascript
-#: code:addons/mobile_kiosk_purchase/static/src/SetQuantity/set_quantity.xml:0
+#: code:addons/mobile_kiosk_purchase/static/src/SetQuantity/set_quantity_with_supplier.xml:0
+#: code:addons/mobile_kiosk_purchase/static/src/SetQuantity/set_quantity_without_supplier.xml:0
 #, python-format
 msgid "Add quantity"
 msgstr "Ajouter quantité"
@@ -38,6 +47,13 @@ msgstr "Ajouter quantité"
 #, python-format
 msgid "Barcode not found"
 msgstr "Code barre non trouvé"
+
+#. module: mobile_kiosk_purchase
+#. odoo-javascript
+#: code:addons/mobile_kiosk_purchase/static/src/SetSupplier/set_supplier.xml:0
+#, python-format
+msgid "Buy for any supplier"
+msgstr "Acheter pour n'importe quel fournisseur"
 
 #. module: mobile_kiosk_purchase
 #: model:ir.model,name:mobile_kiosk_purchase.model_res_partner
@@ -65,6 +81,13 @@ msgid "ID"
 msgstr "ID"
 
 #. module: mobile_kiosk_purchase
+#. odoo-python
+#: code:addons/mobile_kiosk_purchase/models/mobile_kiosk_purchase.py:0
+#, python-format
+msgid "Incorrect Quantity"
+msgstr "Quantité incorrecte"
+
+#. module: mobile_kiosk_purchase
 #: model:ir.model.fields,field_description:mobile_kiosk_purchase.field_mobile_kiosk_purchase____last_update
 msgid "Last Modified on"
 msgstr "Dernière modification le"
@@ -78,6 +101,13 @@ msgstr "Dernière mise à jour par"
 #: model:ir.model.fields,field_description:mobile_kiosk_purchase.field_mobile_kiosk_purchase__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
+
+#. module: mobile_kiosk_purchase
+#. odoo-python
+#: code:addons/mobile_kiosk_purchase/models/mobile_kiosk_purchase.py:0
+#, python-format
+msgid "Missing Quantity"
+msgstr "Quantité manquante"
 
 #. module: mobile_kiosk_purchase
 #. odoo-python
@@ -115,13 +145,29 @@ msgstr "Aucun produit n'a été trouvé pour le code barre '%(barcode)s'."
 #. module: mobile_kiosk_purchase
 #. odoo-python
 #: code:addons/mobile_kiosk_purchase/models/mobile_kiosk_purchase.py:0
+#: code:addons/mobile_kiosk_purchase/models/product_product.py:0
+#, python-format
+msgid "No seller has been found four the product '%(product_name)s'."
+msgstr "Aucun fournisseur trouvé pour le produit '%(product_name)s'."
+
+#. module: mobile_kiosk_purchase
+#. odoo-javascript
+#: code:addons/mobile_kiosk_purchase/static/src/SetProduct/set_product_without_supplier.xml:0
+#, python-format
+msgid "No supplier"
+msgstr "Pas de fournisseur"
+
+#. module: mobile_kiosk_purchase
+#. odoo-python
+#: code:addons/mobile_kiosk_purchase/models/mobile_kiosk_purchase.py:0
 #, python-format
 msgid "Order to be created"
 msgstr "Commande à créer"
 
 #. module: mobile_kiosk_purchase
 #. odoo-javascript
-#: code:addons/mobile_kiosk_purchase/static/src/SetQuantity/set_quantity.xml:0
+#: code:addons/mobile_kiosk_purchase/static/src/SetQuantity/set_quantity_with_supplier.xml:0
+#: code:addons/mobile_kiosk_purchase/static/src/SetQuantity/set_quantity_without_supplier.xml:0
 #, python-format
 msgid "Pack:"
 msgstr "Conditionnement :"
@@ -130,6 +176,14 @@ msgstr "Conditionnement :"
 #: model:ir.model,name:mobile_kiosk_purchase.model_product_product
 msgid "Product Variant"
 msgstr "Variante de produit"
+
+#. module: mobile_kiosk_purchase
+#. odoo-python
+#: code:addons/mobile_kiosk_purchase/models/mobile_kiosk_purchase.py:0
+#: code:addons/mobile_kiosk_purchase/models/product_product.py:0
+#, python-format
+msgid "Product has no seller"
+msgstr "Le produit n'a pas de fournisseur"
 
 #. module: mobile_kiosk_purchase
 #. odoo-python
@@ -170,14 +224,16 @@ msgstr "Scanner des codes barre de produits pour créer des bon de commandes."
 
 #. module: mobile_kiosk_purchase
 #. odoo-javascript
-#: code:addons/mobile_kiosk_purchase/static/src/SetProduct/set_product.xml:0
+#: code:addons/mobile_kiosk_purchase/static/src/SetProduct/set_product_with_supplier.xml:0
+#: code:addons/mobile_kiosk_purchase/static/src/SetProduct/set_product_without_supplier.xml:0
 #, python-format
 msgid "Scan a Barcode"
 msgstr "Scanner un code barre"
 
 #. module: mobile_kiosk_purchase
 #. odoo-javascript
-#: code:addons/mobile_kiosk_purchase/static/src/SetProduct/set_product.xml:0
+#: code:addons/mobile_kiosk_purchase/static/src/SetProduct/set_product_with_supplier.xml:0
+#: code:addons/mobile_kiosk_purchase/static/src/SetProduct/set_product_without_supplier.xml:0
 #, python-format
 msgid "Select Product"
 msgstr "Sélectionner un article"
@@ -190,7 +246,8 @@ msgid "Select Supplier"
 msgstr "Sélectionner un fournisseur"
 
 #. module: mobile_kiosk_purchase
-#: model:ir.actions.act_window,name:mobile_kiosk_purchase.action_product_product_kanban
+#: model:ir.actions.act_window,name:mobile_kiosk_purchase.action_product_product_with_supplier_kanban
+#: model:ir.actions.act_window,name:mobile_kiosk_purchase.action_product_product_without_supplier_kanban
 msgid "Supplier Products"
 msgstr "Produits du fournisseur"
 
@@ -213,7 +270,9 @@ msgstr "Fournisseurs"
 msgid ""
 "The quantity has been increased to the minimum quantity (from "
 "%(product_qty)s to %(min_qty)s)."
-msgstr "La quantité a été augmentée jusqu'à la quantité minimum. (de %(product_qty)s à %(min_qty)s)"
+msgstr ""
+"La quantité a été augmentée jusqu'à la quantité minimum. (de %(product_qty)s"
+" à %(min_qty)s)"
 
 #. module: mobile_kiosk_purchase
 #. odoo-python
@@ -222,11 +281,15 @@ msgstr "La quantité a été augmentée jusqu'à la quantité minimum. (de %(pro
 msgid ""
 "The quantity has been rounded due to multiplier quantity (from "
 "%(product_qty)s to %(rounded_qty)s)."
-msgstr "La quantité a été arrondie a cause du conditionnement. (de %(product_qty)s à %(rounded_qty)s)."
+msgstr ""
+"La quantité a été arrondie a cause du conditionnement. (de %(product_qty)s à"
+" %(rounded_qty)s)."
 
 #. module: mobile_kiosk_purchase
 #. odoo-javascript
-#: code:addons/mobile_kiosk_purchase/static/src/SetProduct/set_product.xml:0
+#: code:addons/mobile_kiosk_purchase/static/src/SetProduct/set_product_with_supplier.xml:0
+#: code:addons/mobile_kiosk_purchase/static/src/SetProduct/set_product_without_supplier.xml:0
+#: code:addons/mobile_kiosk_purchase/static/src/SetSupplier/set_supplier.xml:0
 #, python-format
 msgid "or"
 msgstr "ou"
