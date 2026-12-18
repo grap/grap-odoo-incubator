@@ -17,6 +17,7 @@
         # OCA
         "partner_manual_rank",
         "product_supplierinfo_qty_multiplier",
+        "web_notify",
         # GRAP
         "mobile_kiosk_abstract",
     ],
@@ -24,7 +25,8 @@
         "security/ir.model.access.csv",
         "data/mobile_kiosk_application.xml",
         "views/view_res_partner.xml",
-        "views/view_product_product.xml",
+        "views/view_product_product_with_supplier.xml",
+        "views/view_product_product_without_supplier.xml",
     ],
     "assets": {
         "web.assets_backend": [

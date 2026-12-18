@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template xml:space="preserve">
 
-    <t t-name="MobileAppPurchaseSetQuantity" t-extend="MobileAppAbstract.GenericWidget">
+    <t t-name="MobileAppPurchaseSetQuantityWithSupplier" t-extend="MobileAppAbstract.GenericWidget">
         <t t-jquery=".place-holder" t-operation="append">
             <div class="row o_mobile_kiosk_abstract_row">
                 <div class="mb0">
