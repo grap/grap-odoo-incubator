@@ -436,7 +436,7 @@ class Inventory(models.Model):
 
     def action_view_duplicates(self):
         self.ensure_one()
-        action = self.env.ref("stock_inventory_mgmt.action_inventory_line_tree")
+        action = self.sudo().env.ref("stock_inventory_mgmt.action_inventory_line_tree")
         action_data = action.read()[0]
         all_duplicated_lines = self.env["stock.inventory.line"]
         for group_of_duplicated_lines in self.search(
@@ -447,7 +447,7 @@ class Inventory(models.Model):
         return action_data
 
     def action_inventory_line_tree(self):
-        action = self.env.ref("stock_inventory_mgmt.action_inventory_line_tree")
+        action = self.sudo().env.ref("stock_inventory_mgmt.action_inventory_line_tree")
         action_data = action.read()[0]
         action_data["context"] = {
             "default_location_id": self.location_id.id,
