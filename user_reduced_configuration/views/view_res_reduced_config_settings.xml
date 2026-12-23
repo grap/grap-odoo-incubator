@@ -7,7 +7,9 @@
         <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[hasclass('settings')]" position="inside" />
-
+            <xpath expr="//widget[@name='res_config_dev_tool']" position="attributes">
+                <attribute name="groups">base.group_erp_manager</attribute>
+            </xpath>
         </field>
     </record>
 
