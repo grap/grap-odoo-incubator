@@ -10,6 +10,10 @@
             <xpath expr="//widget[@name='res_config_dev_tool']" position="attributes">
                 <attribute name="groups">base.group_erp_manager</attribute>
             </xpath>
+            <!-- Fix some group attributes that are not very well designed -->
+            <xpath expr="//field[@name='company_count']/.." position="attributes">
+                <attribute name="groups">base.group_multi_company</attribute>
+            </xpath>
         </field>
     </record>
 
