@@ -14,7 +14,7 @@ class ResCompany(models.Model):
         and not by the set_values() of the res.config.settings
         models.
         """
-        if self.env.context.get("create_in_reduced_configuration_context", False):
+        if self.env.context.get("reduced_configuration"):
             self._check_write_access_reduced_configuration_context(vals.keys())
             return super(ResCompany, self.sudo()).write(vals)
         return super().write(vals)
