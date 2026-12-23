@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ============================
 User - Reduced Configuration
 ============================
@@ -26,7 +22,8 @@ User - Reduced Configuration
 
 |badge1| |badge2| |badge3|
 
-
+This module improves the 'base_setup' odoo module, creating a secured
+way to give access to user to configure Odoo, item by item.
 
 **Table of contents**
 

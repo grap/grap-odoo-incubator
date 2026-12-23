@@ -25,7 +25,7 @@ class ResReducedConfigSettings(models.Model):
             configuration.name = _(
                 "Configuration for %(group_name)s",
                 group_name=configuration.group_id
-                and configuration.group_id.name
+                and configuration.group_id.full_name
                 or "/",
             )
 

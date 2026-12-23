@@ -4,7 +4,7 @@
 {
     "name": "User - Reduced Configuration",
     "summary": """Allow user to have limited access to configuration elements""",
-    "version": "16.0.3.0.0",
+    "version": "16.0.5.0.0",
     "license": "AGPL-3",
     "author": "GRAP",
     "website": "https://github.com/grap/grap-odoo-incubator",
@@ -12,9 +12,9 @@
     "data": [
         "security/res_groups.xml",
         "security/ir.model.access.csv",
+        "views/menu.xml",
         "views/view_res_reduced_config_settings.xml",
         "views/view_reduced_configuration.xml",
-        "views/menu.xml",
     ],
     "demo": [
         "demo/res_partner.xml",

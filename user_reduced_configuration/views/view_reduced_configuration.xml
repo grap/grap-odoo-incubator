@@ -52,4 +52,11 @@
         <field name="view_mode">tree,form</field>
     </record>
 
+    <menuitem
+        id="menu_reduced_configuration"
+        parent="base.menu_security"
+        action="action_reduced_configuration"
+        sequence="20"
+    />
+
 </odoo>

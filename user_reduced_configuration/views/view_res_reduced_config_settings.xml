@@ -7,7 +7,13 @@
         <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[hasclass('settings')]" position="inside" />
-
+            <xpath expr="//widget[@name='res_config_dev_tool']" position="attributes">
+                <attribute name="groups">base.group_erp_manager</attribute>
+            </xpath>
+            <!-- Fix some group attributes that are not very well designed -->
+            <xpath expr="//field[@name='company_count']/.." position="attributes">
+                <attribute name="groups">base.group_multi_company</attribute>
+            </xpath>
         </field>
     </record>
 
@@ -19,5 +25,13 @@
         <field name="target">inline</field>
         <field name="context">{'module' : 'general_settings', 'bin_size': False}</field>
     </record>
+
+    <menuitem
+        id="menu_res_reduced_config_settings"
+        name="Configuration"
+        parent="menu_main_user_reduced_configuration"
+        action="action_res_reduced_config_settings"
+        sequence="1"
+    />
 
 </odoo>
