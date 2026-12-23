@@ -20,4 +20,12 @@
         <field name="context">{'module' : 'general_settings', 'bin_size': False}</field>
     </record>
 
+    <menuitem
+        id="menu_res_reduced_config_settings"
+        name="Configuration"
+        parent="menu_main_user_reduced_configuration"
+        action="action_res_reduced_config_settings"
+        sequence="1"
+    />
+
 </odoo>

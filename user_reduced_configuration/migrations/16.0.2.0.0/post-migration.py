@@ -16,7 +16,6 @@ def migrate(env, version):
             "select field_id from reduced_configuration_line where group_id = %s",
             (group_id,),
         )
-        # res = env.cr.fetchall()
         field_ids = [x[0] for x in env.cr.fetchall()]
 
         env["reduced.configuration"].create(
