@@ -12,9 +12,9 @@
     "data": [
         "security/res_groups.xml",
         "security/ir.model.access.csv",
+        "views/menu.xml",
         "views/view_res_reduced_config_settings.xml",
         "views/view_reduced_configuration.xml",
-        "views/menu.xml",
     ],
     "demo": [
         "demo/res_partner.xml",
